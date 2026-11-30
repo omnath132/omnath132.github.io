@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/styles.css?v=14" />
 </head>
 <body>
   <!-- PCB-style background: fine grid + via dots, fixed behind all content -->
@@ -50,13 +50,47 @@
     <!-- power rail: spans only the projects, so it never crosses the hero or footer text -->
     <div class="rail-line" aria-hidden="true"><span class="rail-fill"></span></div>
 
-    <!-- ---------- PROJECT (duplicate a block like this to add more) ---------- -->
-    <section class="project costume-project" id="costume" data-side="left">
+    <section class="project" id="flamingo" data-side="left">
+      <div class="node" aria-hidden="true"><span class="node-led"></span></div>
+      <article class="card">
+        <header class="card-body">
+          <p class="card-index">01 / NASA USLI PROJECT</p>
+          <h2>Flamingo Payload PCB</h2>
+          <p class="card-role">CMU Rocket Command &middot; NASA USLI 2026&ndash;27</p>
+          <ul class="tags"><li class="tag-wip">WORK IN PROGRESS</li></ul>
+        </header>
+        <div class="card-video">
+          <video controls playsinline preload="none" width="1600" height="828"
+                 poster="assets/flamingo-timelapse.jpg" aria-label="Flamingo PCB layout timelapse">
+            <source src="assets/flamingo-timelapse.mp4" type="video/mp4" />
+            <a href="assets/flamingo-timelapse.mp4">Download the PCB layout timelapse</a>
+          </video>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            Flamingo is an ESP32-S3 payload computer for CMU Rocket Command's 2027
+            NASA Student Launch entry. The custom KiCad board connects an SPI camera,
+            a laser rangefinder, and a flight-controller telemetry interface, with
+            a microSD slot for onboard logging. The timelapse shows the board layout
+            taking shape in KiCad.
+          </p>
+          <ul class="tags">
+            <li>KiCad</li><li>ESP32-S3</li><li>Camera</li><li>Laser Rangefinder</li><li>microSD Logging</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/carnegie-mellon-rocket-command/payload-hw27-usli/tree/main/Flamingo" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://kicanvas.org/?github=https://github.com/carnegie-mellon-rocket-command/payload-hw27-usli/blob/main/Flamingo/flamingo.kicad_pcb" target="_blank" rel="noopener">View PCB in KiCanvas</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="project costume-project" id="costume" data-side="right">
       <div class="node" aria-hidden="true"><span class="node-led"></span></div>
       <article class="card">
         <div class="costume-lead">
           <div class="card-body">
-            <p class="card-index">01 / LATEST PROJECT</p>
+            <p class="card-index">02 / PERSONAL PROJECT</p>
             <p class="kicker"><span class="led"></span> COMPLETED</p>
             <h2>Interactive Wearable Costume</h2>
             <p class="card-role">Personal Project · June&ndash;October 2026</p>
@@ -78,11 +112,11 @@
       </article>
     </section>
 
-    <section class="project" id="payload" data-side="right">
+    <section class="project" id="payload" data-side="left">
       <div class="node" aria-hidden="true"><span class="node-led"></span></div>
       <article class="card">
         <header class="card-body">
-          <p class="card-index">02 / NASA USLI PROJECT</p>
+          <p class="card-index">03 / NASA USLI PROJECT</p>
           <p class="kicker"><span class="led"></span> COMPLETED</p>
           <h2>Autonomous Soil-Sampling Payload</h2>
           <p class="card-role">Electrical Team · CMU Rocket Command · NASA USLI 2025&ndash;26 (Project CANTALOUPE)</p>

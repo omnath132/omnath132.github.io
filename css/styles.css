@@ -340,6 +340,7 @@ main {
 }
 .card-video video {
   width: 100%;
+  height: auto;
   max-height: 60vh;
   display: block;
   object-fit: contain;
