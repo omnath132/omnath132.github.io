@@ -330,6 +330,33 @@ main {
 }
 /* video demo (own block — separate from .card-media so the photo-gallery JS,
    which expects a .main-img inside every .card-media, never touches it) */
+.board-views {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2%;
+  padding: 0 5% 1rem;
+}
+.board-views button {
+  background: #060b0d;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 0 .6rem;
+  overflow: hidden;
+  color: var(--muted);
+  font: .78rem 'JetBrains Mono', monospace;
+  cursor: zoom-in;
+}
+.board-views img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 2;
+  object-fit: contain;
+  margin-bottom: .6rem;
+}
+.board-views button:is(:hover, :focus-visible) {
+  border-color: var(--glow);
+  color: var(--glow);
+}
 .card-video {
   background: #060b0d;
   display: flex;

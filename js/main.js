@@ -87,7 +87,7 @@ let lbGroup = [];
 let lbIndex = 0;
 
 function groupFor(card) {
-  const thumbs = card.querySelectorAll(".gallery .thumb img");
+  const thumbs = card.querySelectorAll(".gallery .thumb img, .board-views img");
   if (thumbs.length) {
     return [...thumbs].map((i) => ({ src: i.src, alt: i.alt }));
   }
@@ -117,6 +117,11 @@ function closeLb() {
   document.body.style.overflow = "";
 }
 
+document.querySelectorAll(".board-views button").forEach((button) => {
+  button.addEventListener("click", () => {
+    openLb(button.closest(".card"), button.querySelector("img").src);
+  });
+});
 document.querySelectorAll(".card-media").forEach((media) => {
   media.addEventListener("click", () => {
     const card = media.closest(".card");

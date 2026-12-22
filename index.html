@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
 </head>
 <body>
   <!-- PCB-style background: fine grid + via dots, fixed behind all content -->
@@ -57,22 +57,38 @@
           <p class="card-index">01 / NASA USLI PROJECT</p>
           <h2>Flamingo Payload PCB</h2>
           <p class="card-role">CMU Rocket Command &middot; NASA USLI 2026&ndash;27</p>
-          <ul class="tags"><li class="tag-wip">WORK IN PROGRESS</li></ul>
+          <ul class="tags"><li>IN PRODUCTION</li></ul>
         </header>
+        <div class="board-views">
+          <button type="button">
+            <img src="assets/flamingo-front.png" alt="Flamingo front render with ESP32-S3, microSD slot and battery connectors" />
+            Front
+          </button>
+          <button type="button">
+            <img src="assets/flamingo-back.png" alt="Back render with a white flamingo on the purple PCB" />
+            Back
+          </button>
+          <button type="button">
+            <img src="assets/flamingo-routing.png" alt="KiCad layout showing the red and blue copper traces" />
+            Routing
+          </button>
+        </div>
         <div class="card-video">
           <video controls playsinline preload="none" width="1600" height="828"
-                 poster="assets/flamingo-timelapse.jpg" aria-label="Flamingo PCB layout timelapse">
-            <source src="assets/flamingo-timelapse.mp4" type="video/mp4" />
-            <a href="assets/flamingo-timelapse.mp4">Download the PCB layout timelapse</a>
+                 poster="assets/flamingo-timelapse.jpg?v=2" aria-label="Flamingo PCB layout timelapse">
+            <source src="assets/flamingo-timelapse.mp4?v=2" type="video/mp4" />
+            <a href="assets/flamingo-timelapse.mp4?v=2">Download the PCB layout timelapse</a>
           </video>
         </div>
         <div class="card-body">
           <p class="card-desc">
             Flamingo is an ESP32-S3 payload computer for CMU Rocket Command's 2027
-            NASA Student Launch entry. The custom KiCad board connects an SPI camera,
+            NASA Student Launch entry. The board is now in production. It connects an SPI camera,
             a laser rangefinder, and a flight-controller telemetry interface, with
-            a microSD slot for onboard logging. The timelapse shows the board layout
-            taking shape in KiCad.
+            a microSD slot for onboard logging. The timelapse shows how I moved
+            back and forth between component placement and routing in KiCad.
+            As I spotted mistakes or found ways to simplify a route, I made
+            small adjustments to component positions and traces.
           </p>
           <ul class="tags">
             <li>KiCad</li><li>ESP32-S3</li><li>Camera</li><li>Laser Rangefinder</li><li>microSD Logging</li>
@@ -230,6 +246,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>
