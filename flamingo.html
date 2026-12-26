@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flamingo Payload PCB · Simon Kaplinsky</title>
+<link rel="stylesheet" href="css/styles.css?v=17">
+<script defer src="js/main.js?v=8"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="index.html"><b>Simon</b> Kaplinsky</a>
+<a href="index.html" >About</a>
+<a href="resume.html" >Resume</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<button id="theme" aria-label="Toggle dark mode">☾</button>
+</nav></header>
+<main>
+<article>
+<a href="projects.html">← Projects</a>
+<h1>Flamingo Payload PCB</h1>
+<p class="sub">NASA Student Launch · 2026–27 · In production</p>
+<p>For the 2027 NASA Student Launch competition, CMU Rocket Command is using computer vision to detect a tarp. I designed Flamingo, the 40 × 90 mm board that connects the camera, laser rangefinder and flight controller. The board is now in production.</p>
+<div class="media"><figure><a href="assets/flamingo-front.png"><img loading="lazy" src="assets/flamingo-front.png" alt="Component side · 3D render"></a><figcaption>Component side · 3D render</figcaption></figure><figure><a href="assets/flamingo-back.png"><img loading="lazy" src="assets/flamingo-back.png" alt="Back silkscreen · 3D render"></a><figcaption>Back silkscreen · 3D render</figcaption></figure><figure><a href="assets/flamingo-routing.png"><img loading="lazy" src="assets/flamingo-routing.png" alt="Routing in KiCad"></a><figcaption>Routing in KiCad</figcaption></figure></div>
+<h2>Fitting the interfaces on four layers</h2>
+<p>I used an ESP32-S3 as the payload computer. The camera connects over SPI, the laser rangefinder sends readings over UART, and a microSD slot gives us a place to log data onboard. The flight controller has its own connector beside the laser and camera connections.</p>
+<h2>Power on the bench and in flight</h2>
+<p>The board needs to run from a 4S LiPo in the rocket. On the bench, I wanted to be able to plug in a USB-C cable to program the ESP32 without hooking up the flight battery. I designed the power circuit with a protected battery input, two buck regulators and automatic selection between USB and battery power.</p>
+<h2>Placement and routing</h2>
+<p>The timelapse shows how I moved back and forth between component placement and routing in KiCad. As I spotted mistakes or found ways to simplify a route, I made small adjustments to component positions and traces.</p>
+<figure><video controls playsinline preload="none" poster="assets/flamingo-timelapse.jpg" src="assets/flamingo-timelapse.mp4" aria-label="From component placement to routing in KiCad · 7 min 31 sec"></video><figcaption>From component placement to routing in KiCad · 7 min 31 sec</figcaption></figure>
+<p><a href="https://github.com/carnegie-mellon-rocket-command/payload-hw27-usli/tree/main/Flamingo">Design files on GitHub ↗</a> · <a href="https://kicanvas.org/?github=https://github.com/carnegie-mellon-rocket-command/payload-hw27-usli/blob/main/Flamingo/flamingo.kicad_pcb">Explore the PCB in KiCanvas ↗</a></p>
+<div class="heading"><a href="projects.html">All projects</a><a href="costume.html">Next · Nervous System Costume →</a></div>
+</article>
+</main>
+<footer><div class="footer-icons"><a href="mailto:skaplins@andrew.cmu.edu" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a><a href="https://github.com/omnath132" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.08c-3.1.68-3.75-1.32-3.75-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.7 10.7 0 0 1 5.56 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.28-2.61 5.22-5.1 5.5.4.35.76 1.02.76 2.06v3.07c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a><a href="https://www.linkedin.com/in/simon-kaplinsky/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2H3.5A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8.1 19H5V9.1h3.1V19ZM6.55 7.75a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6ZM19 19h-3.1v-4.8c0-1.15-.02-2.63-1.61-2.63-1.61 0-1.86 1.25-1.86 2.55V19H9.34V9.1h2.97v1.35h.04a3.26 3.26 0 0 1 2.93-1.61c3.14 0 3.72 2.07 3.72 4.76V19Z"/></svg></a></div><p>© Simon Kaplinsky</p></footer>
+</body></html>

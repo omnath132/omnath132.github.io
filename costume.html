@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nervous System Costume · Simon Kaplinsky</title>
+<link rel="stylesheet" href="css/styles.css?v=17">
+<script defer src="js/main.js?v=8"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="index.html"><b>Simon</b> Kaplinsky</a>
+<a href="index.html" >About</a>
+<a href="resume.html" >Resume</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<button id="theme" aria-label="Toggle dark mode">☾</button>
+</nav></header>
+<main>
+<article>
+<a href="projects.html">← Projects</a>
+<h1>Nervous System Costume</h1>
+<p class="sub">Personal project · 2026</p>
+<p>What would it look like if you could see a nerve impulse travel up your leg every time you took a step? I built this costume to make that idea visible. Strips of addressable LEDs trace the paths of nerves along my arms and legs, and a strip down my back acts as the spinal cord. A red infinity mirror on my chest pulses in time with my heartbeat.</p>
+<p>I hand-wired the electronics, soldered the boards and wrote the ESP32 firmware that drives the LEDs.</p>
+<div class="media"><figure><video controls playsinline preload="none" poster="assets/costume-finished.jpg" src="assets/costume-finished.mp4" aria-label="The finished costume, October 2026"></video><figcaption>The finished costume, October 2026</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/costume-heart-demo.jpg" src="assets/costume-heart-demo.mp4" aria-label="A pulse in the infinity mirror"></video><figcaption>A pulse in the infinity mirror</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/costume-walking-demo.jpg" src="assets/costume-walking-demo.mp4" aria-label="Leg lighting in motion"></video><figcaption>Leg lighting in motion</figcaption></figure></div>
+<h2>Touch receptors in the sleeves</h2>
+<p>Copper foil pads on the sleeves act like touch receptors in skin. The ESP32 senses a change in capacitance when someone touches a pad. As they hold it, a blue glow builds along my arm. When they let go, a bright pulse races along the LED nerve.</p>
+<div class="media"><figure><a href="assets/costume-touch-pads.jpg"><img loading="lazy" src="assets/costume-touch-pads.jpg" alt="Copper electrodes on the sleeve"></a><figcaption>Copper electrodes on the sleeve</figcaption></figure><figure><a href="assets/costume-touch-lit.jpg"><img loading="lazy" src="assets/costume-touch-lit.jpg" alt="The LEDs beside the touch pads"></a><figcaption>The LEDs beside the touch pads</figcaption></figure><figure><a href="assets/costume-protoboard.jpg"><img loading="lazy" src="assets/costume-protoboard.jpg" alt="Hand-soldered electronics"></a><figcaption>Hand-soldered electronics</figcaption></figure></div>
+<h2>From footsteps to the spinal cord</h2>
+<p>Each step sends a pulse of light up one leg toward my spine. To distinguish a step from a small bump, the firmware checks for both acceleration and rotation. Each thigh sensor needs to register acceleration above its resting level and at least six degrees of rotation within 800 milliseconds. When signals from both legs meet on my back, the spinal cord flashes yellow.</p>
+<div class="media"><figure><video controls playsinline preload="none" poster="assets/costume-touch-demo.jpg" src="assets/costume-touch-demo.mp4" aria-label="Touch response"></video><figcaption>Touch response</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/costume-leg-demo.jpg" src="assets/costume-leg-demo.mp4" aria-label="Leg LEDs"></video><figcaption>Leg LEDs</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/costume-mirror-demo.jpg" src="assets/costume-mirror-demo.mp4" aria-label="Inside the infinity mirror"></video><figcaption>Inside the infinity mirror</figcaption></figure></div>
+<h2>Simulating nerve signals</h2>
+<p>I built a browser interface to test the six lighting sections independently. It lets me trigger a heartbeat, simulate touch or send a signal up either leg. In the <a href="costume-control.html">interactive demo</a>, try both steps together, then choose the Paint brush and drag along an arm. The demo simulates the sensors so you can experiment without the hardware.</p>
+<a href="costume-control.html"><img loading="lazy" src="assets/costume-control.jpg" alt="Open the Nervous System Costume control panel"></a>
+<p><a href="costume-control.html">Try the controls →</a> · <a href="https://github.com/omnath132/interactive-wearable-costume">Source code ↗</a></p>
+<div class="media"><figure><a href="assets/costume-assembled.jpg"><img loading="lazy" src="assets/costume-assembled.jpg" alt="The assembled garment"></a><figcaption>The assembled garment</figcaption></figure><figure><a href="assets/costume-sleeving.jpg"><img loading="lazy" src="assets/costume-sleeving.jpg" alt="Braided sleeving around the wiring harness"></a><figcaption>Braided sleeving around the wiring harness</figcaption></figure></div>
+<div class="heading"><a href="projects.html">All projects</a><a href="payload.html">Next · Soil-Sampling Payload →</a></div>
+</article>
+</main>
+<footer><div class="footer-icons"><a href="mailto:skaplins@andrew.cmu.edu" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a><a href="https://github.com/omnath132" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.08c-3.1.68-3.75-1.32-3.75-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.7 10.7 0 0 1 5.56 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.28-2.61 5.22-5.1 5.5.4.35.76 1.02.76 2.06v3.07c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a><a href="https://www.linkedin.com/in/simon-kaplinsky/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2H3.5A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8.1 19H5V9.1h3.1V19ZM6.55 7.75a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6ZM19 19h-3.1v-4.8c0-1.15-.02-2.63-1.61-2.63-1.61 0-1.86 1.25-1.86 2.55V19H9.34V9.1h2.97v1.35h.04a3.26 3.26 0 0 1 2.93-1.61c3.14 0 3.72 2.07 3.72 4.76V19Z"/></svg></a></div><p>© Simon Kaplinsky</p></footer>
+</body></html>

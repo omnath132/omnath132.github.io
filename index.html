@@ -1,251 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simon Kaplinsky — Projects</title>
-  <meta name="description" content="Simon Kaplinsky — ECE @ Carnegie Mellon. Hardware, PCB, and embedded projects on a living circuit board." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=15" />
+<!doctype html>
+<html lang="en" class="dark">
+<head><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About · Simon Kaplinsky</title>
+<link rel="stylesheet" href="css/styles.css?v=17">
+<script defer src="js/main.js?v=8"></script>
 </head>
 <body>
-  <!-- PCB-style background: fine grid + via dots, fixed behind all content -->
-  <div class="pcb-bg" aria-hidden="true"></div>
-
-  <!-- Scroll progress LED bar -->
-  <div class="progress" aria-hidden="true"><span></span></div>
-
-  <!-- ================= HERO ================= -->
-  <header class="hero" id="top">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <p class="kicker"><span class="led"></span> SYSTEM ONLINE</p>
-      <h1>Simon Kaplinsky</h1>
-      <p class="tagline">ECE @ Carnegie Mellon — I design and debug hardware, from PCBs to embedded firmware. Scroll to power up the board.</p>
-
-      <nav class="links" aria-label="Primary links">
-        <a class="chip-link" href="assets/resume.pdf" target="_blank" rel="noopener">
-          <span class="dot"></span> Resume
-        </a>
-        <a class="chip-link" href="https://github.com/omnath132" target="_blank" rel="noopener">
-          <span class="dot"></span> GitHub
-        </a>
-        <a class="chip-link" href="https://www.linkedin.com/in/simon-kaplinsky/" target="_blank" rel="noopener">
-          <span class="dot"></span> LinkedIn
-        </a>
-      </nav>
-
-      <a class="scroll-cue" href="#projects">
-        <span>scroll to boot</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
-    </div>
-  </header>
-
-  <!-- ================= PROJECTS ================= -->
-  <main id="projects">
-
-    <!-- power rail: spans only the projects, so it never crosses the hero or footer text -->
-    <div class="rail-line" aria-hidden="true"><span class="rail-fill"></span></div>
-
-    <section class="project" id="flamingo" data-side="left">
-      <div class="node" aria-hidden="true"><span class="node-led"></span></div>
-      <article class="card">
-        <header class="card-body">
-          <p class="card-index">01 / NASA USLI PROJECT</p>
-          <h2>Flamingo Payload PCB</h2>
-          <p class="card-role">CMU Rocket Command &middot; NASA USLI 2026&ndash;27</p>
-          <ul class="tags"><li>IN PRODUCTION</li></ul>
-        </header>
-        <div class="board-views">
-          <button type="button">
-            <img src="assets/flamingo-front.png" alt="Flamingo front render with ESP32-S3, microSD slot and battery connectors" />
-            Front
-          </button>
-          <button type="button">
-            <img src="assets/flamingo-back.png" alt="Back render with a white flamingo on the purple PCB" />
-            Back
-          </button>
-          <button type="button">
-            <img src="assets/flamingo-routing.png" alt="KiCad layout showing the red and blue copper traces" />
-            Routing
-          </button>
-        </div>
-        <div class="card-video">
-          <video controls playsinline preload="none" width="1600" height="828"
-                 poster="assets/flamingo-timelapse.jpg?v=2" aria-label="Flamingo PCB layout timelapse">
-            <source src="assets/flamingo-timelapse.mp4?v=2" type="video/mp4" />
-            <a href="assets/flamingo-timelapse.mp4?v=2">Download the PCB layout timelapse</a>
-          </video>
-        </div>
-        <div class="card-body">
-          <p class="card-desc">
-            Flamingo is an ESP32-S3 payload computer for CMU Rocket Command's 2027
-            NASA Student Launch entry. The board is now in production. It connects an SPI camera,
-            a laser rangefinder, and a flight-controller telemetry interface, with
-            a microSD slot for onboard logging. The timelapse shows how I moved
-            back and forth between component placement and routing in KiCad.
-            As I spotted mistakes or found ways to simplify a route, I made
-            small adjustments to component positions and traces.
-          </p>
-          <ul class="tags">
-            <li>KiCad</li><li>ESP32-S3</li><li>Camera</li><li>Laser Rangefinder</li><li>microSD Logging</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://github.com/carnegie-mellon-rocket-command/payload-hw27-usli/tree/main/Flamingo" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://kicanvas.org/?github=https://github.com/carnegie-mellon-rocket-command/payload-hw27-usli/blob/main/Flamingo/flamingo.kicad_pcb" target="_blank" rel="noopener">View PCB in KiCanvas</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="project costume-project" id="costume" data-side="right">
-      <div class="node" aria-hidden="true"><span class="node-led"></span></div>
-      <article class="card">
-        <div class="costume-lead">
-          <div class="card-body">
-            <p class="card-index">02 / PERSONAL PROJECT</p>
-            <p class="kicker"><span class="led"></span> COMPLETED</p>
-            <h2>Interactive Wearable Costume</h2>
-            <p class="card-role">Personal Project · June&ndash;October 2026</p>
-            <p class="card-desc">A wearable light show, built from the wiring up. I designed and hand-soldered an ESP32-based costume with addressable LEDs along the arms, legs, and spine, copper touch pads on the sleeves, and a red infinity-mirror chest piece.</p>
-            <p class="card-desc">Custom firmware connects the sensors, lighting effects, and a browser-based control panel. The interface lets me adjust each section, choose colors and animations, and paint directly onto a live visualization of the costume.</p>
-            <ul class="tags"><li>ESP32</li><li>Addressable LEDs</li><li>Capacitive Touch</li><li>Motion Sensors</li><li>Embedded Web UI</li><li>Hand-Soldered</li></ul>
-            <div class="card-links"><a href="costume-control.html">Try the control demo ↗</a><a href="https://github.com/omnath132/interactive-wearable-costume" target="_blank" rel="noopener">Code ↗</a></div>
-          </div>
-          <figure class="finished-video"><video controls playsinline loop preload="metadata" poster="assets/costume-finished.jpg"><source src="assets/costume-finished.mp4" type="video/mp4" /></video><figcaption>The finished wearable · October 2026</figcaption></figure>
-        </div>
-        <div class="costume-detail">
-          <div class="showcase-heading"><p class="card-index">HARDWARE IN ACTION</p><h3>Touch, movement, and light.</h3><p>See the sleeves, legs, and mirrored chest piece working on the build.</p></div>
-          <div class="costume-clips"><figure><video controls playsinline preload="none" poster="assets/costume-touch-demo.jpg"><source src="assets/costume-touch-demo.mp4" type="video/mp4" /></video><figcaption><strong>Touch-responsive sleeve</strong><span>Copper electrodes trigger blue light along the arm.</span></figcaption></figure><figure><video controls playsinline preload="none" poster="assets/costume-leg-demo.jpg"><source src="assets/costume-leg-demo.mp4" type="video/mp4" /></video><figcaption><strong>Leg lighting</strong><span>A closer look at the LEDs integrated into the legs.</span></figcaption></figure><figure><video controls playsinline preload="none" poster="assets/costume-walking-demo.jpg"><source src="assets/costume-walking-demo.mp4" type="video/mp4" /></video><figcaption><strong>Legs in motion</strong><span>The wearable’s leg lighting in motion.</span></figcaption></figure><figure><video controls playsinline preload="none" poster="assets/costume-heart-demo.jpg"><source src="assets/costume-heart-demo.mp4" type="video/mp4" /></video><figcaption><strong>Infinity-mirror heart</strong><span>The red chest piece pulsing on the assembled costume.</span></figcaption></figure><figure><video controls playsinline preload="none" poster="assets/costume-mirror-demo.jpg"><source src="assets/costume-mirror-demo.mp4" type="video/mp4" /></video><figcaption><strong>Inside the chest piece</strong><span>A closer view of the red infinity-mirror assembly.</span></figcaption></figure></div>
-          <div class="control-showcase"><div><p class="card-index">THE CONTROL WEBSITE</p><h3>A control panel for the whole costume.</h3><p>Six lighting sections, individual overrides, Paint and Fade brushes, and one-shot effects in a browser. The interactive demo uses simulated inputs so you can explore the controls.</p><a class="chip-link" href="costume-control.html"><span class="dot"></span> Open interactive demo ↗</a></div><a class="control-image" href="costume-control.html" aria-label="Try the costume control website"><img src="assets/costume-control.jpg" alt="Costume control website with a body-shaped LED visualization, section settings, and paint controls" loading="lazy" /></a></div>
-          <div class="showcase-heading"><p class="card-index">BUILD DETAILS</p><h3>Under the fabric.</h3></div>
-          <div class="card-media"><img class="main-img" src="assets/costume-assembled.jpg" alt="Assembled costume with wired sleeves, copper touch pads, and mirrored chest piece" loading="lazy" /></div>
-          <div class="gallery" role="group" aria-label="Costume build gallery"><button class="thumb is-active" type="button"><img src="assets/costume-assembled.jpg" alt="Assembled costume with wired sleeves, copper touch pads, and mirrored chest piece" loading="lazy" /></button><button class="thumb" type="button"><img src="assets/costume-touch-pads.jpg" alt="Copper-foil touch electrodes attached along a sleeve" loading="lazy" /></button><button class="thumb" type="button"><img src="assets/costume-touch-lit.jpg" alt="Copper touch pads alongside an illuminated LED strip" loading="lazy" /></button><button class="thumb" type="button"><img src="assets/costume-protoboard.jpg" alt="Hand-soldered electronics for the costume" loading="lazy" /></button><button class="thumb" type="button"><img src="assets/costume-sleeving.jpg" alt="Braided sleeving protecting the wiring harness" loading="lazy" /></button></div>
-        </div>
-      </article>
-    </section>
-
-    <section class="project" id="payload" data-side="left">
-      <div class="node" aria-hidden="true"><span class="node-led"></span></div>
-      <article class="card">
-        <header class="card-body">
-          <p class="card-index">03 / NASA USLI PROJECT</p>
-          <p class="kicker"><span class="led"></span> COMPLETED</p>
-          <h2>Autonomous Soil-Sampling Payload</h2>
-          <p class="card-role">Electrical Team · CMU Rocket Command · NASA USLI 2025&ndash;26 (Project CANTALOUPE)</p>
-        </header>
-        <div class="card-media">
-          <img class="main-img" src="assets/payload-assembled.jpg"
-               alt="NASA USLI payload avionics bay: battery box, geared motor, and lead screw under the orange body tube"
-               loading="lazy" />
-        </div>
-        <!-- Thumbnail gallery: clicking a thumb swaps the main image above -->
-        <div class="gallery" role="group" aria-label="Project gallery">
-          <button class="thumb is-active" type="button">
-            <img src="assets/payload-assembled.jpg" alt="Assembled avionics bay with wiring and remove-before-flight tag" loading="lazy" />
-          </button>
-          <button class="thumb" type="button">
-            <img src="assets/payload-recovered.jpg" alt="Payload recovered in the field after a tethered nosecone separation" loading="lazy" />
-          </button>
-          <button class="thumb" type="button">
-            <img src="assets/payload-wiring.png" alt="Wiring diagram: ESP32, altimeter, conductivity probe, SD card, relay, and motor" loading="lazy" />
-          </button>
-          <button class="thumb" type="button">
-            <img src="assets/payload-board.jpg" alt="Custom protoboard with soldered sensor breakout" loading="lazy" />
-          </button>
-          <button class="thumb" type="button">
-            <img src="assets/payload-assembly.jpg" alt="Bench assembly and arming-switch wiring during integration" loading="lazy" />
-          </button>
-        </div>
-        <div class="card-body">
-          <p class="card-desc">
-            Designed the payload computer for an autonomous soil-sampling system
-            flown on a high-power rocket for NASA's University Student Launch
-            Initiative. I laid out and debugged the custom circuit in KiCad and
-            built an ESP32-based avionics stack &mdash; integrating a barometric
-            altimeter, a soil conductivity sensor, a motor driver, and SD-card
-            data logging &mdash; all under tight space and weight constraints and
-            rated to survive launch, flight, and landing loads.
-          </p>
-          <p class="card-desc">
-            The flight firmware autonomously detects deployment and landing, then
-            drives a lead-screw excavator to collect a soil sample and measure its
-            conductivity, logging the full mission to SD. Every subsystem was
-            documented in schematics and design reports submitted to NASA through
-            the review milestones; from there I ran board bring-up and repeated
-            ground and flight tests before competing at the USLI launch.
-          </p>
-          <ul class="tags">
-            <li>KiCad</li><li>ESP32</li><li>Altimeter</li><li>Conductivity Sensor</li><li>SD Logging</li><li>Motor Driver</li><li>High-Power Rocketry</li>
-          </ul>
-          <div class="card-links">
-            <a href="https://github.com/carnegie-mellon-rocket-command/payload-hw26-usli" target="_blank" rel="noopener">CAD ↗</a>
-            <a href="assets/payload-frr-excerpt.pdf" target="_blank" rel="noopener">NASA FRR (payload) ↗</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-  </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <h2>Let's build something.</h2>
-      <nav class="links" aria-label="Footer links">
-        <a class="chip-link" href="assets/resume.pdf" target="_blank" rel="noopener"><span class="dot"></span> Resume</a>
-        <a class="chip-link" href="https://github.com/omnath132" target="_blank" rel="noopener"><span class="dot"></span> GitHub</a>
-        <a class="chip-link" href="https://www.linkedin.com/in/simon-kaplinsky/" target="_blank" rel="noopener"><span class="dot"></span> LinkedIn</a>
-        <button class="chip-link" id="contact-btn" type="button"><span class="dot"></span> Contact</button>
-      </nav>
-      <p class="copyright">© <span id="year"></span> Simon Kaplinsky</p>
-    </div>
-  </footer>
-
-  <!-- lightbox: click any photo to view it full-size -->
-  <div class="lightbox" id="lightbox" hidden>
-    <button class="lb-close" aria-label="Close (Esc)">✕</button>
-    <button class="lb-nav lb-prev" aria-label="Previous image">‹</button>
-    <button class="lb-nav lb-next" aria-label="Next image">›</button>
-    <div class="lb-scroll"><img class="lb-img" alt="" /></div>
-  </div>
-
-  <!-- contact modal: copy email, or compose a message that opens your mail app -->
-  <div class="contact-modal" id="contact-modal" hidden>
-    <div class="cm-panel">
-      <button class="cm-close" aria-label="Close (Esc)">✕</button>
-      <p class="kicker"><span class="led"></span> CONTACT</p>
-      <h3>Get in touch</h3>
-
-      <div class="cm-email-row">
-        <code id="cm-email">skaplins@andrew.cmu.edu</code>
-        <button class="cm-copy" type="button">Copy</button>
-      </div>
-
-      <p class="cm-divider"><span>or send a message</span></p>
-
-      <form id="cm-form">
-        <label class="cm-field">
-          <span>Your name</span>
-          <input type="text" name="name" autocomplete="name" />
-        </label>
-        <label class="cm-field">
-          <span>Your email</span>
-          <input type="email" name="replyTo" autocomplete="email" required />
-        </label>
-        <label class="cm-field">
-          <span>Message</span>
-          <textarea name="message" rows="4" required></textarea>
-        </label>
-        <button class="cm-submit" type="submit">Open in email app ↗</button>
-        <p class="cm-note">This drafts the message in your own email app — nothing is sent from this site.</p>
-      </form>
-    </div>
-  </div>
-
-  <script src="js/main.js?v=6"></script>
-</body>
-</html>
+<header><nav>
+<a class="brand" href="index.html"><b>Simon</b> Kaplinsky</a>
+<a href="index.html" aria-current="page">About</a>
+<a href="resume.html" >Resume</a>
+<a href="projects.html" >Projects</a>
+<button id="theme" aria-label="Toggle dark mode">☾</button>
+</nav></header>
+<main>
+<section class="intro">
+<img class="portrait" src="assets/headshot.jpeg" alt="Simon Kaplinsky">
+<div><p class="eyebrow">Pittsburgh, PA · Carnegie Mellon University</p><h1><b>Simon</b> Kaplinsky</h1>
+<p class="sub">Electrical &amp; Computer Engineering</p>
+<p>Hi, I’m Simon! I’m a sophomore studying electrical and computer engineering at Carnegie Mellon. I especially enjoy circuit design, from sketching out a schematic to figuring out how to fit everything on a board.</p>
+<p>I’m on the electrical team at CMU Rocket Command, where I design payload electronics for NASA Student Launch. Last season, I helped build the computer for our <a href="payload.html">soil probe</a> designed to dig after landing. This year, I’m working on <a href="flamingo.html">Flamingo</a>, a board that connects a camera and a laser rangefinder to help our payload spot a tarp from the air.</p>
+<p>Outside of rocketry, I’m a teaching assistant for Electronic Devices and Analog Circuits (18-220). I help students debug their circuits in lab and make sense of what they’re seeing on the oscilloscope.</p>
+<p>When I’m away from the lab, I play ultimate frisbee with Mr. Yuk, CMU’s club team, and serve as the team’s social chair. I also love getting outside for a hike or a bike ride.</p>
+</div>
+</section>
+<section id="projects"><div class="heading"><h2>Selected projects</h2><a href="projects.html">All projects →</a></div>
+<div class="tiles"><a class="tile" id="flamingo" href="flamingo.html">
+<div class="cover"><img src="assets/flamingo-front.png" alt=""><img src="assets/flamingo-back.png" alt=""></div>
+<small><span class="number">01</span> NASA Student Launch · 2026–27</small><h3>Flamingo Payload PCB</h3><p>A four-layer flight board for camera capture, laser ranging and onboard logging.</p></a>
+<a class="tile" id="costume" href="costume.html">
+<div class="cover"><img src="assets/costume-assembled.jpg" alt=""></div>
+<small><span class="number">02</span> Personal project · 2026</small><h3>Nervous System Costume</h3><p>LEDs trace nerve pathways along my arms, legs and spine, while a mirrored heart pulses with my heartbeat.</p></a>
+<a class="tile" id="payload" href="payload.html">
+<div class="cover"><img src="assets/payload-assembled.jpg" alt=""></div>
+<small><span class="number">03</span> NASA Student Launch · 2025–26</small><h3>Soil-Sampling Payload</h3><p>An autonomous soil probe that flies on a rocket and digs after landing.</p></a></div></section>
+</main>
+<footer><div class="footer-icons"><a href="mailto:skaplins@andrew.cmu.edu" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a><a href="https://github.com/omnath132" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.08c-3.1.68-3.75-1.32-3.75-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.7 10.7 0 0 1 5.56 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.28-2.61 5.22-5.1 5.5.4.35.76 1.02.76 2.06v3.07c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a><a href="https://www.linkedin.com/in/simon-kaplinsky/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2H3.5A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8.1 19H5V9.1h3.1V19ZM6.55 7.75a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6ZM19 19h-3.1v-4.8c0-1.15-.02-2.63-1.61-2.63-1.61 0-1.86 1.25-1.86 2.55V19H9.34V9.1h2.97v1.35h.04a3.26 3.26 0 0 1 2.93-1.61c3.14 0 3.72 2.07 3.72 4.76V19Z"/></svg></a></div><p>© Simon Kaplinsky</p></footer>
+</body></html>
