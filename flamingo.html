@@ -24,6 +24,10 @@
 <div class="media"><figure><a href="assets/flamingo-front.png"><img loading="lazy" src="assets/flamingo-front.png" alt="Component side · 3D render"></a><figcaption>Component side · 3D render</figcaption></figure><figure><a href="assets/flamingo-back.png"><img loading="lazy" src="assets/flamingo-back.png" alt="Back silkscreen · 3D render"></a><figcaption>Back silkscreen · 3D render</figcaption></figure><figure><a href="assets/flamingo-routing.png"><img loading="lazy" src="assets/flamingo-routing.png" alt="Routing in KiCad"></a><figcaption>Routing in KiCad</figcaption></figure></div>
 <h2>Fitting the interfaces on four layers</h2>
 <p>I used an ESP32-S3 as the payload computer. The camera connects over SPI, the laser rangefinder sends readings over UART, and a microSD slot gives us a place to log data onboard. The flight controller has its own connector beside the laser and camera connections.</p>
+<figure>
+  <a href="assets/flamingo-layers.png"><img src="assets/flamingo-layers.png" width="2880" height="1660" loading="lazy" alt="Flamingo’s copper layers from left to right, with front routing in red, ground in green, 3.3 V in orange and back routing in blue"></a>
+  <figcaption>I routed signals on the front and back of the board and dedicated the two inner layers to ground and 3.3 V power.</figcaption>
+</figure>
 <h2>Power on the bench and in flight</h2>
 <p>The board needs to run from a 4S LiPo in the rocket. On the bench, I wanted to be able to plug in a USB-C cable to program the ESP32 without hooking up the flight battery. I designed the power circuit with a protected battery input, two buck regulators and automatic selection between USB and battery power.</p>
 <h2>Placement and routing</h2>
